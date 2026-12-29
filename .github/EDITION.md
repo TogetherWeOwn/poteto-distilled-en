@@ -6,6 +6,8 @@ Translated from [c6d5c43c1f6aa9cd21dbc2a3385f5f15ef9bafad](https://github.com/De
 
 This unofficial translation preserves the original license, examples, Chinese defaults and attribution. Statistics and biographical claims come from DeaglePC. Chinese examples appear in English. The setup commands target the original project. For the English files, copy [the translated folder](../skills/poteto-distilled/) manually. Review third-party instructions before using them.
 
+Last full check: 2026-12 UTC. The workflow rechecks source alignment, links, a sample translation, renames and rejected output each month even if the source stays unchanged.
+
 ## Updates
 
 GitHub Actions checks the upstream default branch every 15 minutes. Schedules can slip. A run uses the latest snapshot, including additions, renames and removals. A quiet run skips the translation download. Run the workflow manually to recheck the edition.
