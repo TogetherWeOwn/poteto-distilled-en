@@ -1,13 +1,71 @@
 name: English edition
-on: [push, workflow_dispatch]
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: english-edition
+  cancel-in-progress: false
+
 permissions:
   contents: read
+
 jobs:
-  verify:
+  compare:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      revision: ${{ steps.head.outputs.revision }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: bash .github/engine.sh
-      - run: python3 .github/english.py
+      - id: head
+        run: |
+          sha=$(git ls-remote --exit-code https://github.com/DeaglePC/poteto-distilled.git HEAD | cut -f1)
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || ! grep -Fq "Translated from [$sha]" .github/EDITION.md; then
+            echo "revision=$sha" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.head.outputs.revision
+        run: bash .github/engine.sh
+      - if: steps.head.outputs.revision
+        run: python3 .github/check.py
+      - if: steps.head.outputs.revision
+        run: python3 .github/edition.py prepare "${{ steps.head.outputs.revision }}" "$RUNNER_TEMP/lines.json"
+      - if: steps.head.outputs.revision
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: translations
+          path: ${{ runner.temp }}/lines.json
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: compare
+    if: needs.compare.outputs.revision != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: translations
+          path: ${{ runner.temp }}/proposal
+      - name: Rebuild and publish checked documents
+        env:
+          SHA: ${{ needs.compare.outputs.revision }}
+        run: |
+          python3 .github/edition.py publish "$SHA" "$RUNNER_TEMP/proposal/lines.json"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Update English edition to DeaglePC/poteto-distilled@$SHA"
+            git push origin HEAD:main
+          fi

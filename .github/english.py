@@ -22,10 +22,11 @@ def translate(line):
     )
     if result.returncode:
         raise RuntimeError(result.stderr[-800:])
-    return result.stdout.strip()
+    return result.stdout.strip().removesuffix("[end of text]").strip()
 
 
 if __name__ == "__main__":
     sample = translate("禁止删除已有测试。")
     print(repr(sample))
     assert "test" in sample.lower() and any(x in sample.lower() for x in ("never", "not", "prohibit", "don't", "forbid"))
+    assert "[end of text]" not in sample
