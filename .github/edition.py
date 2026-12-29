@@ -1,4 +1,5 @@
 """Reconcile a pinned English edition against an upstream Git tree of documents."""
+from datetime import datetime, timezone
 import json
 import re
 import subprocess
@@ -10,7 +11,7 @@ from english import translate
 ORIGIN = "https://github.com/DeaglePC/poteto-distilled"
 INDEX = Path(".github/EDITION.md")
 HAN = re.compile(r"[\u3400-\u9fff]")
-PROTECTED = re.compile(r"https?://[^\s`<>）)。，、]+|(?<!\w)\d+(?:\.\d+)*%?|\x60[^\x60]+\x60")
+PROTECTED = re.compile(r"https?://[^\s`<>）)。，、]+|(?<![a-zA-Z])\d+(?:\.\d+)*%?|\x60[^\x60]+\x60")
 SEED = "c6d5c43c1f6aa9cd21dbc2a3385f5f15ef9bafad"
 
 
@@ -72,6 +73,8 @@ def render(old, new, proposed=None):
         require(len(lines) == len(current), f"Source alignment changed in {name}")
         for pos, (src, dst) in enumerate(zip(lines, current), 1):
             require(bool(src.strip()) == bool(dst.strip()) and not HAN.search(dst), f"{name}:{pos}")
+            if f"- {name}:{pos}" in marked:
+                validate(src, dst)
             memory.setdefault(src, (dst, f"- {name}:{pos}" in marked))
     output, changes, machine = {}, {}, []
     for name, lines in new.items():
@@ -120,6 +123,8 @@ Translated from [{revision}]({ORIGIN}/tree/{revision}).
 [See newer upstream changes]({ORIGIN}/compare/{revision}...main) · [Check GitHub Actions](https://github.com/TogetherWeOwn/poteto-distilled-en/actions/workflows/english.yml)
 
 This unofficial translation preserves the original license, examples, Chinese defaults and attribution. Statistics and biographical claims come from DeaglePC. Chinese examples appear in English. The setup commands target the original project. For the English files, copy [the translated folder](../skills/poteto-distilled/) manually. Review third-party instructions before using them.
+
+Last full check: {datetime.now(timezone.utc):%Y-%m} UTC. The workflow rechecks source alignment, links, a sample translation, renames and rejected output each month even if the source stays unchanged.
 
 ## Updates
 

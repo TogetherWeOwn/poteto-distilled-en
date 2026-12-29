@@ -28,7 +28,9 @@ jobs:
         run: |
           sha=$(git ls-remote --exit-code https://github.com/DeaglePC/poteto-distilled.git HEAD | cut -f1)
           [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
-          if [[ "$GITHUB_EVENT_NAME" != schedule ]] || ! grep -Fq "Translated from [$sha]" .github/EDITION.md; then
+          if [[ "$GITHUB_EVENT_NAME" != schedule ]] ||
+             ! grep -Fq "Translated from [$sha]" .github/EDITION.md ||
+             ! grep -Fq "Last full check: $(date -u +%Y-%m)" .github/EDITION.md; then
             echo "revision=$sha" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.head.outputs.revision
