@@ -3,7 +3,8 @@
 ## Supported versions
 
 Only the latest release is supported. Fixes land in a new release; older
-releases are not patched.
+releases are not patched. If the project has no release, identify the exact
+affected commit in your report.
 
 ## Reporting a vulnerability
 

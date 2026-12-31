@@ -7,6 +7,8 @@ body:
       value: |
         Thanks for proposing an improvement. Describe the problem first — a good proposal
         can be accepted on the strength of its motivation alone.
+
+        > **Privacy notice:** Keep credentials, secrets and tokens (including redacted fragments), customer data, and internal references out of public reports.
   - type: textarea
     id: problem
     attributes:
@@ -31,3 +33,10 @@ body:
     attributes:
       label: Additional context
       description: Screenshots, related issues, or prior art.
+  - type: checkboxes
+    id: privacy_confirmed
+    attributes:
+      label: Privacy checklist
+      options:
+        - label: I checked my submission and excluded credentials, secrets and tokens (including redacted fragments), customer data, and internal references.
+          required: true
