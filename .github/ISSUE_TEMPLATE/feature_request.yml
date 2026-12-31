@@ -8,6 +8,8 @@ body:
         Thanks for proposing an improvement. Describe the problem first — a good proposal
         can be accepted on the strength of its motivation alone.
 
+        [Report suspected vulnerabilities or accidental disclosures privately](https://github.com/TogetherWeOwn/poteto-distilled-en/security/advisories/new). Keep those details out of this form. Omit personal information in paths, screenshots, and logs.
+
         > **Privacy notice:** Keep credentials, secrets and tokens (including redacted fragments), customer data, and internal references out of public reports.
   - type: textarea
     id: problem

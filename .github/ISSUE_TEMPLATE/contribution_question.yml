@@ -7,6 +7,8 @@ body:
       value: |
         Read the [contribution guide](https://github.com/TogetherWeOwn/poteto-distilled-en/blob/main/.github/CONTRIBUTING.md) and search existing threads before asking.
 
+        [Report suspected vulnerabilities or accidental disclosures privately](https://github.com/TogetherWeOwn/poteto-distilled-en/security/advisories/new). Keep those details out of this form. Omit personal information in paths, screenshots, and logs.
+
         > **Privacy notice:** Keep credentials, secrets and tokens (including redacted fragments), customer data, and internal references out of public reports.
   - type: textarea
     id: question

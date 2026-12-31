@@ -7,6 +7,8 @@ body:
       value: |
         Thanks for taking the time to file a bug. Fill out the sections below so it can be reproduced and triaged quickly.
 
+        [Report suspected vulnerabilities or accidental disclosures privately](https://github.com/TogetherWeOwn/poteto-distilled-en/security/advisories/new). Keep those details out of this form. Omit personal information in paths, screenshots, and logs.
+
         > **Privacy notice:** Keep credentials, secrets and tokens (including redacted fragments), customer data, and internal references out of public reports.
   - type: checkboxes
     id: preflight
